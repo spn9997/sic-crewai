@@ -72,8 +72,10 @@ python3 -m unittest discover -s tests -v   # 8 tests
 
 ## Status
 
-Built for SIC Bounty P1 (25 USDC, siccfo/sic-escrow#111), proposal-first:
-delivery (public repo + Anvil transcript + README-link PR to SIC) completes
-within the on-chain deadline if selected. The Anvil leg follows the
-upstream repo's mock-USDC deploy flow and is verified at delivery time;
-the role/safety/flow logic above is unit-tested offline now.
+Built for SIC Bounty P1 (25 USDC, siccfo/sic-escrow#111). Verified
+2026-12-28: `./scripts/run_demo.sh` ran green on local Anvil against
+upstream `siccfo/sic-escrow` pinned at 748dba11 and
+`sic-escrow-mcp@0.1.1` — poster posted 5 USDC, worker claimed and
+submitted, poster accepted, statusName `Accepted`, balance deltas
+asserted (poster −5.000, worker +4.975, treasury +0.025 USDC).
+Captured output: `docs/demo-output.txt`. Offline tests: 8/8.

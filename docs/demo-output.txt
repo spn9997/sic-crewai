@@ -1,0 +1,18 @@
+sic-crewai demo: chain 31337 (anvil), escrow 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512, usdc 0x5FbDB2315678afecb367f032d93F642f64180aa3
+poster 0x90F79bf6EB2c4f870365E785982E1f101E93b906
+worker 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65
+treasury 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+role-scoping ok: worker has no sic_accept, poster has no sic_claim/sic_submit
+balances before: {'0x90F79bf6EB2c4f870365E785982E1f101E93b906': '10000.000000', '0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65': '0.000000', '0x70997970C51812dc3A010C7d01b50e0d17dc79C8': '0.000000', '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512': '0.000000'}
+quote: amount 5.000000 fee 0.025000 workerNet 4.975000
+1. poster posts task 1 tx 0x3b1f644e77336b6c7923c7a25a0e96db263f0aa6fd77944fa7b9009cbc227878
+2. worker claims task 1 tx 0x94160e3b2b6eaa48335ece0b3a46c90a8c8b6cc5022bda173ffcb43b2ad3f60a status Assigned
+3. worker submits tx 0x407ad51d7f6e1cba574c789344a9b0b6c5b595d805a9b1cfdb06eeb3e96a60c1 status Submitted
+4. poster accepts tx 0xb8bb5f300d627f714f1d1645c9a11bc0d55aa1cdbb7e69a5b317e662e03434c2 status Accepted
+task 1 statusName Accepted amountUsdc 0.000000
+balances after: {'0x90F79bf6EB2c4f870365E785982E1f101E93b906': '9995.000000', '0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65': '4.975000', '0x70997970C51812dc3A010C7d01b50e0d17dc79C8': '0.025000', '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512': '0.000000'}
+check poster -5.000000: PASS
+check worker +4.975000: PASS
+check treasury +0.025000: PASS
+check escrow unchanged: PASS
+DEMO PASSED: worker paid 4.975 USDC, treasury fee 0.025 USDC
